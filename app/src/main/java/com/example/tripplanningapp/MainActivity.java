@@ -148,33 +148,9 @@ public class MainActivity extends AppCompatActivity {
 
         ArrayList<Trip> filterList = new ArrayList<>();
         String textToFind = text.toLowerCase().trim();
-
-        SimpleDateFormat date = new SimpleDateFormat("yyyy-MM--dd", Locale.getDefault());
-
         for(Trip trip : trips){
             boolean isName = trip.getTripName().toLowerCase().contains(textToFind);
-            boolean isDate = false;
-
-            try{
-                Date dateInput = date.parse(textToFind);
-
-                String tripDate = date.format(trip.getDate());
-                String inputDate = date.format(dateInput);
-                isDate = tripDate.equals(inputDate);
-            }catch(ParseException e){
-                isDate = false;
-            }
-
-
-            boolean isVisit = false;
-
-            if(textToFind.equals("visited") && trip.isVisited()){
-                isVisit = true;
-            }else if(textToFind.equals("not visited") && !trip.isVisited()){
-                isVisit = true;
-            }
-
-            if(isName || isDate || isVisit){
+            if(isName ){
                 filterList.add(trip);
             }
         }
