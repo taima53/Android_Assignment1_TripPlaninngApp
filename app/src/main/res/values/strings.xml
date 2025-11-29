@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">TripPlanningApp</string>
+    <string name="trip_planning_app">Trip Planning App</string>
+    <string name="trip_name">Trip Name:</string>
+    <string name="trip_date">Trip Date:</string>
+    <string name="Trip_name">Trip Name:</string>
+    <string name="trip_location">Trip Location</string>
+    <string name="Trip_location">Trip Location:</string>
+    <string name="is_visited">Is Visited</string>
+    <string name="save">Save</string>
+    <string name="Trip_planning_app">Trip Planning App</string>
+    <string name="update">Update</string>
+    <string name="update_trip">Update Trip:</string>
+    <string name="search_of_trip">search of trip ...</string>
+</resources>
