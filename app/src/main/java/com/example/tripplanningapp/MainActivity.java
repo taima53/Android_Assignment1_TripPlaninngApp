@@ -27,8 +27,11 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
 import java.lang.reflect.Type;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
     RecyclerView recyclerView;
@@ -96,7 +99,7 @@ public class MainActivity extends AppCompatActivity {
             boolean isVisited = data.getBooleanExtra("IsVisited", false);
             Trip trip = new Trip(name, new Date(result_of_milli), location, isVisited);
             trips.add(trip);
-            adapter.notifyDataSetChanged();
+            adapter.notifyItemInserted(trips.size() - 1);
             saveTrips();
             Toast.makeText(this, "Add The trip successfuly!", Toast.LENGTH_SHORT).show();
         }
@@ -144,9 +147,34 @@ public class MainActivity extends AppCompatActivity {
     private void filter(String text){
 
         ArrayList<Trip> filterList = new ArrayList<>();
+        String textToFind = text.toLowerCase().trim();
+
+        SimpleDateFormat date = new SimpleDateFormat("yyyy-MM--dd", Locale.getDefault());
 
         for(Trip trip : trips){
-            if(trip.getTripName().contains(text)){
+            boolean isName = trip.getTripName().toLowerCase().contains(textToFind);
+            boolean isDate = false;
+
+            try{
+                Date dateInput = date.parse(textToFind);
+
+                String tripDate = date.format(trip.getDate());
+                String inputDate = date.format(dateInput);
+                isDate = tripDate.equals(inputDate);
+            }catch(ParseException e){
+                isDate = false;
+            }
+
+
+            boolean isVisit = false;
+
+            if(textToFind.equals("visited") && trip.isVisited()){
+                isVisit = true;
+            }else if(textToFind.equals("not visited") && !trip.isVisited()){
+                isVisit = true;
+            }
+
+            if(isName || isDate || isVisit){
                 filterList.add(trip);
             }
         }
@@ -156,12 +184,20 @@ public class MainActivity extends AppCompatActivity {
 
         private void loadTrips(){
           String json = sharedPreferences.getString(SHARED, null);
+          ArrayList<Trip> trips_load;
+
           if(json != null){
             Type type = new TypeToken<ArrayList<Trip>>(){}.getType();
-            trips = gson.fromJson(json, type);
+            trips_load = gson.fromJson(json, type);
            }else{
-            trips= new ArrayList<>();
+            trips_load = new ArrayList<>();
         }
+
+          if(trips == null){
+              trips = new ArrayList<>();
+          }
+          trips.clear();
+          trips.addAll(trips_load);
  }
 
         private void saveTrips(){
@@ -169,4 +205,7 @@ public class MainActivity extends AppCompatActivity {
           tripEditor.putString(SHARED, json);
           tripEditor.apply();
   }
+
+
+
 }
